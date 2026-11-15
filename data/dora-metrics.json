@@ -1,16 +1,22 @@
 {
-  "generated_at": "2026-11-15T11:32:52.985916+00:00",
+  "generated_at": "2026-11-15T11:33:10.404456+00:00",
   "period": {
-    "start": "2026-11-08T11:32:52.985916+00:00",
-    "end": "2026-11-15T11:32:52.985916+00:00"
+    "start": "2026-11-08T11:33:10.404456+00:00",
+    "end": "2026-11-15T11:33:10.404456+00:00"
   },
   "metrics": {
     "lead_time_minutes": 0.37,
-    "deployment_frequency": 10,
+    "deployment_frequency": 11,
     "mttr_minutes": 0,
     "change_failure_rate": 0.0
   },
   "deployments": [
+    {
+      "date": "2026-11-15",
+      "sha": "1c1c216",
+      "status": "success",
+      "lead_time_minutes": 0.38
+    },
     {
       "date": "2026-11-14",
       "sha": "6fb7db2",
