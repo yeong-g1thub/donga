@@ -1,0 +1,47 @@
+
+name: Spring Boot CI
+
+# 실행 조건
+on:
+  push:
+    branches: [ "main", "develop" ]
+
+  pull_request:
+    branches: [ "main", "develop" ]
+
+# 실행 작업
+jobs:
+  build:
+    # Windows와 macOS에서 각각 테스트
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      # 1. GitHub 저장소 코드 가져오기
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Java 환경 설정
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      # 3. Gradle 환경 설정
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # 4. Windows에서 빌드 및 테스트
+      - name: Build and Test (Windows)
+        if: runner.os == 'Windows'
+        run: .\gradlew.bat clean build
+
+      # 5. macOS에서 빌드 및 테스트
+      - name: Build and Test (macOS)
+        if: runner.os == 'macOS'
+        run: ./gradlew clean build
