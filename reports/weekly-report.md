@@ -1,6 +1,6 @@
 # DORA Weekly Report
 
-Generated: 2026-11-14T08:52:40.070941+00:00
+Generated: 2026-11-15T11:32:52.985916+00:00
 
 ## Metrics
 
