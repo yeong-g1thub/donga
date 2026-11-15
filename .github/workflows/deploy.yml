@@ -1,49 +1,94 @@
-name: Production Deploy
+
+name: Conditional Deployment
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main ]
+
+  pull_request:
+    branches: [ main ]
 
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  pull-requests: read
 
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
+  changes:
+    runs-on: windows-latest
 
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      backend: ${{ steps.filter.outputs.backend }}
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Prepare Dashboard
-        run: |
-
-          mkdir -p dashboard/data
-
-          cp data/dora-metrics.json \
-             dashboard/data/dora-metrics.json
-
-      - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/checkout@v4
         with:
-          path: "dashboard"
+          fetch-depth: 0
 
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Detect Changed Files
+        id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            backend:
+              - 'src/**'
+              - 'build.gradle'
+              - 'build.gradle.kts'
+              - 'settings.gradle*'
+              - 'gradle/**'
+              - 'gradlew*'
+
+  package:
+    needs: changes
+
+    if: >
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      needs.changes.outputs.backend == 'true'
+
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Spring Boot
+        shell: pwsh
+        run: .\gradlew.bat clean bootJar
+
+      - name: Upload Deployment Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spring-boot-jar
+          path: build/libs/*.jar
+
+  deploy-verification:
+    needs: package
+    runs-on: windows-latest
+
+    steps:
+      - name: Download Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: spring-boot-jar
+          path: deployment
+
+      - name: Verify Artifact
+        shell: pwsh
+        run: |
+          Get-ChildItem deployment
+          if (-not (Get-ChildItem deployment -Filter *.jar)) {
+            throw "JAR artifact not found"
+          }
+          Write-Host "Deployment artifact verified"
