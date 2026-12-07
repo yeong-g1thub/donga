@@ -1,15 +1,100 @@
 {
-  "generated_at": "2026-11-30T06:57:52.935317+00:00",
+  "generated_at": "2026-12-07T06:57:27.599293+00:00",
   "period": {
-    "start": "2026-11-23T06:57:52.935317+00:00",
-    "end": "2026-11-30T06:57:52.935317+00:00"
+    "start": "2026-11-30T06:57:27.599293+00:00",
+    "end": "2026-12-07T06:57:27.599293+00:00"
   },
   "metrics": {
-    "lead_time_minutes": 0,
-    "deployment_frequency": 0,
+    "lead_time_minutes": 0.44,
+    "deployment_frequency": 14,
     "mttr_minutes": 0,
-    "change_failure_rate": 0
+    "change_failure_rate": 0.0
   },
-  "deployments": [],
+  "deployments": [
+    {
+      "date": "2026-12-06",
+      "sha": "d25cbcd",
+      "status": "success",
+      "lead_time_minutes": 0.28
+    },
+    {
+      "date": "2026-12-06",
+      "sha": "cac9f1d",
+      "status": "success",
+      "lead_time_minutes": 0.3
+    },
+    {
+      "date": "2026-12-06",
+      "sha": "49f0925",
+      "status": "success",
+      "lead_time_minutes": 0.28
+    },
+    {
+      "date": "2026-12-06",
+      "sha": "05eb58f",
+      "status": "success",
+      "lead_time_minutes": 0.33
+    },
+    {
+      "date": "2026-12-06",
+      "sha": "ab5414a",
+      "status": "success",
+      "lead_time_minutes": 0.33
+    },
+    {
+      "date": "2026-12-06",
+      "sha": "679037a",
+      "status": "success",
+      "lead_time_minutes": 0.33
+    },
+    {
+      "date": "2026-12-06",
+      "sha": "4a0def9",
+      "status": "success",
+      "lead_time_minutes": 0.3
+    },
+    {
+      "date": "2026-12-06",
+      "sha": "d903d93",
+      "status": "success",
+      "lead_time_minutes": 0.33
+    },
+    {
+      "date": "2026-12-06",
+      "sha": "04275a4",
+      "status": "success",
+      "lead_time_minutes": 0.28
+    },
+    {
+      "date": "2026-12-04",
+      "sha": "d0dd53e",
+      "status": "success",
+      "lead_time_minutes": 0.3
+    },
+    {
+      "date": "2026-12-04",
+      "sha": "0779e94",
+      "status": "success",
+      "lead_time_minutes": 0.35
+    },
+    {
+      "date": "2026-12-03",
+      "sha": "6da8ae5",
+      "status": "success",
+      "lead_time_minutes": 0.37
+    },
+    {
+      "date": "2026-12-03",
+      "sha": "fa9ab2f",
+      "status": "success",
+      "lead_time_minutes": 0.4
+    },
+    {
+      "date": "2026-12-01",
+      "sha": "33e6295",
+      "status": "success",
+      "lead_time_minutes": 2.0
+    }
+  ],
   "failed_deployments": []
 }
