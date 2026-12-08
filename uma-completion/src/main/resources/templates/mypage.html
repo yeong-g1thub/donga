@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이페이지</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<main class="dashboard">
+
+    <h1>캐릭터 관리</h1>
+
+    <form th:action="@{/characters}" method="post">
+
+        <input type="text"
+               name="name"
+               placeholder="캐릭터 이름"
+               maxlength="100"
+               required>
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <button type="submit">캐릭터 추가</button>
+
+    </form>
+
+    <h2>등록된 캐릭터</h2>
+
+    <div th:each="character : ${characters}"
+         class="panel">
+
+        <h3 th:text="${character.name}"></h3>
+
+        <a th:href="@{/races/{id}(id=${character.id})}">
+            레이스 기록 관리
+        </a>
+
+        <a th:href="@{/progress/{id}(id=${character.id})}">
+            진행률 확인
+        </a>
+
+        <form th:action="@{/characters/{id}/delete(id=${character.id})}"
+              method="post">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <button type="submit">삭제</button>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>
