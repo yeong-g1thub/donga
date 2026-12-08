@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전관 진행률</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<main class="dashboard">
+
+    <h1>전관 달성 진행률</h1>
+
+    <h2 th:text="${progress.percentage} + '%'"></h2>
+
+    <div class="progress-background">
+
+        <div class="progress-bar"
+             th:style="'width:' + ${progress.percentage} + '%'">
+        </div>
+
+    </div>
+
+    <section class="panel">
+
+        <p>
+            전체 레이스:
+            <strong th:text="${progress.total}"></strong>
+        </p>
+
+        <p>
+            우승 레이스:
+            <strong th:text="${progress.won}"></strong>
+        </p>
+
+        <p>
+            미달성 레이스:
+            <strong th:text="${progress.remaining}"></strong>
+        </p>
+
+    </section>
+
+    <p th:if="${progress.percentage == 100.0}">
+        전관 달성 완료!
+    </p>
+
+</main>
+
+</body>
+</html>
