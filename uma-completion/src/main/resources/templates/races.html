@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>레이스 목록</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<main class="dashboard">
+
+    <h1>레이스 목록</h1>
+
+    <form method="get"
+          th:action="@{/races/{id}(id=${characterId})}">
+
+        <select name="grade">
+            <option value="">전체</option>
+            <option value="GI">GI</option>
+            <option value="GII">GII</option>
+            <option value="GIII">GIII</option>
+        </select>
+
+        <button type="submit">검색</button>
+    </form>
+
+    <table>
+
+        <thead>
+        <tr>
+            <th>우승</th>
+            <th>등급</th>
+            <th>레이스 이름</th>
+            <th>개최 월</th>
+            <th>거리</th>
+            <th>경기장</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="race : ${races}">
+
+            <td>
+                <form method="post"
+                      th:action="@{/races/{id}/victory(id=${characterId})}">
+
+                    <input type="hidden"
+                           name="victoryGroupKey"
+                           th:value="${race.victoryGroupKey}">
+
+                    <input type="checkbox"
+                           name="won"
+                           value="true"
+                           th:checked="${records.get(race.victoryGroupKey) == true}"
+                           onchange="this.form.submit()">
+
+                    <input type="hidden"
+                           name="_csrf"
+                           th:value="${_csrf.token}">
+
+                </form>
+            </td>
+
+            <td th:text="${race.grade}"></td>
+            <td th:text="${race.name}"></td>
+            <td th:text="${race.month} + '월'"></td>
+            <td th:text="${race.distance} + 'm'"></td>
+            <td th:text="${race.ground}"></td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</main>
+
+</body>
+</html>
