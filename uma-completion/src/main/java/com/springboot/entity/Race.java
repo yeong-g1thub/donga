@@ -21,6 +21,9 @@ public class Race {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Grade grade;
+    
+    @Column(name = "year_group", nullable = false)
+    private Integer yearGroup;
 
     //개최 월
     private Integer month;
