@@ -71,6 +71,11 @@
 
             <td th:text="${race.grade}"></td>
             <td th:text="${race.name}"></td>
+			<td th:switch="${race.yearGroup}">
+			    <span th:case="1">주니어</span>
+			    <span th:case="2">클래식</span>
+			    <span th:case="3">시니어</span>
+			</td>
             <td th:text="${race.month} + '월'"></td>
             <td th:text="${race.distance} + 'm'"></td>
             <td th:text="${race.ground}"></td>
