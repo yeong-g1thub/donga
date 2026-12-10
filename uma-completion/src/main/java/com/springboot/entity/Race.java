@@ -1,95 +1,120 @@
+
 package com.springboot.entity;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Id;
+import jakarta.persistence.Column;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 
 @Entity
 @Table(name = "races")
-
 public class Race {
-
-    public enum Grade {
-        GI, GII, GIII
-    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "name")
     private String name;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private Grade grade;
-    
-    @Column(name = "year_group", nullable = false)
+    @Column(name = "grade")
+    private String grade;
+
+    @Column(name = "year_group")
     private Integer yearGroup;
 
-    //개최 월
+    @Column(name = "month")
     private Integer month;
 
-    //개최 시기
+    @Column(name = "turn")
     private Integer turn;
 
-    //잔디더트
+    @Column(name = "ground")
     private String ground;
 
-    //거리
+    @Column(name = "distance")
     private Integer distance;
 
-    //동일 이름 레이스
-    @Column(nullable = false)
+    @Column(name = "victory_group_key")
     private String victoryGroupKey;
 
-    protected Race() {}
-
-    public Race(
-            String name,
-            Grade grade,
-            Integer month,
-            Integer turn,
-            String ground,
-            Integer distance,
-            String victoryGroupKey
-    ) {
-        this.name = name;
-        this.grade = grade;
-        this.month = month;
-        this.turn = turn;
-        this.ground = ground;
-        this.distance = distance;
-        this.victoryGroupKey = victoryGroupKey;
+    // 기본 생성자
+    public Race() {
     }
+
+    // Getter 및 Setter
 
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getName() {
         return name;
     }
 
-    public Grade getGrade() {
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getGrade() {
         return grade;
+    }
+
+    public void setGrade(String grade) {
+        this.grade = grade;
+    }
+
+    public Integer getYearGroup() {
+        return yearGroup;
+    }
+
+    public void setYearGroup(Integer yearGroup) {
+        this.yearGroup = yearGroup;
     }
 
     public Integer getMonth() {
         return month;
     }
 
+    public void setMonth(Integer month) {
+        this.month = month;
+    }
+
     public Integer getTurn() {
         return turn;
+    }
+
+    public void setTurn(Integer turn) {
+        this.turn = turn;
     }
 
     public String getGround() {
         return ground;
     }
 
+    public void setGround(String ground) {
+        this.ground = ground;
+    }
+
     public Integer getDistance() {
         return distance;
     }
 
+    public void setDistance(Integer distance) {
+        this.distance = distance;
+    }
+
     public String getVictoryGroupKey() {
         return victoryGroupKey;
+    }
+
+    public void setVictoryGroupKey(String victoryGroupKey) {
+        this.victoryGroupKey = victoryGroupKey;
     }
 }
