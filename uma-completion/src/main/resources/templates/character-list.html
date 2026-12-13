@@ -5,61 +5,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>캐릭터 목록</title>
-
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 
 <header class="header">
-
     <h2>Umamusume Achievement</h2>
-
     <form th:action="@{/logout}" method="post">
-
-        <input type="hidden"
-               th:name="${_csrf.parameterName}"
-               th:value="${_csrf.token}">
-
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
         <button type="submit">로그아웃</button>
-
     </form>
-
 </header>
+
+<nav class="tab-menu">
+    <a th:href="@{/dashboard}">대시보드</a>
+    <a th:href="@{/stats}">현재 스탯</a>
+    <a th:href="@{/races}">레이스 목록</a>
+    <a th:href="@{/progress}">진행률</a>
+    <a th:href="@{/mypage}">마이페이지</a>
+</nav>
 
 <main class="dashboard">
 
     <h1>캐릭터 목록</h1>
 
-    <p>
-        현재 계정에 등록된 캐릭터입니다.
-    </p>
+    <p>현재 계정에 등록된 캐릭터입니다.</p>
 
-    <div th:if="${#lists.isEmpty(characters)}"
-         class="panel">
-
-        <p>등록된 캐릭터가 없습니다.</p>
-
+    <div th:if="${#lists.isEmpty(characters)}" class="empty-state">
+        등록된 캐릭터가 없습니다.
     </div>
 
-    <div th:each="character : ${characters}"
-         class="panel">
+    <div th:each="character : ${characters}" class="character-card">
 
-        <h3 th:text="${character.name}">
-            캐릭터 이름
-        </h3>
+        <h3 th:text="${character.name}">캐릭터 이름</h3>
 
     </div>
-
-    <p>
-        <a th:href="@{/dashboard}">
-            대시보드로 돌아가기
-        </a>
-    </p>
 
 </main>
+
+<nav class="mobile-nav">
+    <a th:href="@{/dashboard}"><span>⌂</span><span>홈</span></a>
+    <a th:href="@{/stats}"><span>◈</span><span>스탯</span></a>
+    <a th:href="@{/races}"><span>🏆</span><span>레이스</span></a>
+    <a th:href="@{/progress}"><span>▤</span><span>진행률</span></a>
+    <a th:href="@{/mypage}"><span>●</span><span>마이페이지</span></a>
+</nav>
 
 </body>
 </html>

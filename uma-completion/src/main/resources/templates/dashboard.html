@@ -5,126 +5,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>전관 달성 관리</title>
-
+    <title>Umamusume Achievement</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 
 <header class="header">
-
     <h2>Umamusume Achievement</h2>
 
     <form th:action="@{/logout}" method="post">
-
         <input type="hidden"
                th:name="${_csrf.parameterName}"
                th:value="${_csrf.token}">
-
         <button type="submit">로그아웃</button>
-
     </form>
-
 </header>
 
 <nav class="tab-menu">
-
-    <a th:href="@{/stats}">
-        현재 스탯
-    </a>
-
-    <a th:href="@{/races}">
-        레이스 목록
-    </a>
-
-    <a th:href="@{/progress}">
-        진행률
-    </a>
-
-    <a th:href="@{/mypage}">
-        마이페이지
-    </a>
-
+    <a class="active" th:href="@{/dashboard}">대시보드</a>
+    <a th:href="@{/stats}">현재 스탯</a>
+    <a th:href="@{/races}">레이스 목록</a>
+    <a th:href="@{/progress}">진행률</a>
+    <a th:href="@{/mypage}">마이페이지</a>
 </nav>
 
 <main class="dashboard">
 
-    <h1>전관 달성 관리 시스템</h1>
+    <h1>전관 달성 관리</h1>
 
     <p>
-        관리할 캐릭터를 선택하고 레이스 우승 기록을 관리하세요!
+        나만의 우마무스메 육성 기록을 관리하세요.
     </p>
 
     <section class="panel">
-
-        <h2>현재 스탯</h2>
-
-        <p>
-            캐릭터의 잔디, 더트, 거리별 적성을 관리합니다.
-        </p>
-
+        <h2>현재 스탯 관리</h2>
+        <p>잔디, 더트, 마일, 단거리, 중거리, 장거리 적성을 기록합니다.</p>
         <a th:href="@{/stats}">
-            적성 기록 관리
+            적성 기록 관리 →
         </a>
-
     </section>
 
     <section class="panel">
-
         <h2>레이스 목록</h2>
-
-        <p>
-            캐릭터를 선택하여 레이스의 우승 여부를 기록합니다.
-        </p>
-
+        <p>캐릭터를 선택하고 GI, GII, GIII 우승 여부를 기록합니다.</p>
         <a th:href="@{/races}">
-            레이스 기록 관리
+            레이스 관리 →
         </a>
-
     </section>
 
     <section class="panel">
-
-        <h2>진행률</h2>
-
-        <p>
-            전체 레이스 중 우승한 레이스의 비율을 확인합니다.
-        </p>
-
+        <h2>전관 달성 진행률</h2>
+        <p>전체 레이스의 우승 진행률을 확인할 수 있습니다.</p>
         <a th:href="@{/progress}">
-            진행률 확인
+            진행률 확인 →
         </a>
-
     </section>
 
     <section class="panel">
-
         <h2>캐릭터 관리</h2>
-
-        <p>
-            현재 등록된 캐릭터 목록을 확인합니다.
-        </p>
-
+        <p>현재 등록된 캐릭터 목록을 확인합니다.</p>
         <a th:href="@{/characters}">
-            캐릭터 목록 확인
+            캐릭터 목록 →
         </a>
-
     </section>
 
     <section class="panel">
-
-        <h2>사이트 안내</h2>
-
-        <p>
-            GI, GII, GIII 레이스의 우승 여부를 기록하여
-            전관 달성 진행률을 확인할 수 있습니다.
-        </p>
-
+        <h2>마이페이지</h2>
+        <p>프로필과 캐릭터 등록 및 삭제를 관리합니다.</p>
+        <a th:href="@{/mypage}">
+            마이페이지 →
+        </a>
     </section>
 
 </main>
+
+<nav class="mobile-nav">
+    <a class="active" th:href="@{/dashboard}">
+        <span>⌂</span><span>홈</span>
+    </a>
+    <a th:href="@{/stats}">
+        <span>◈</span><span>스탯</span>
+    </a>
+    <a th:href="@{/races}">
+        <span>🏆</span><span>레이스</span>
+    </a>
+    <a th:href="@{/progress}">
+        <span>▤</span><span>진행률</span>
+    </a>
+    <a th:href="@{/mypage}">
+        <span>●</span><span>마이페이지</span>
+    </a>
+</nav>
 
 </body>
 </html>

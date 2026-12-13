@@ -5,194 +5,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>레이스 목록</title>
-
+    <title>레이스 기록 관리</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 
 <header class="header">
-
     <h2>Umamusume Achievement</h2>
-
     <form th:action="@{/logout}" method="post">
-
-        <input type="hidden"
-               th:name="${_csrf.parameterName}"
-               th:value="${_csrf.token}">
-
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
         <button type="submit">로그아웃</button>
-
     </form>
-
 </header>
+
+<nav class="tab-menu">
+    <a th:href="@{/dashboard}">대시보드</a>
+    <a th:href="@{/stats}">현재 스탯</a>
+    <a class="active" th:href="@{/races}">레이스 목록</a>
+    <a th:href="@{/progress}">진행률</a>
+    <a th:href="@{/mypage}">마이페이지</a>
+</nav>
 
 <main class="dashboard">
 
-    <h1>레이스 목록</h1>
+    <h1>레이스 기록 관리</h1>
 
-    <p>
+    <p>캐릭터의 레이스 우승 여부를 관리합니다.</p>
+
+    <div class="filter-bar">
+
+        <form method="get"
+              th:action="@{/races/{id}(id=${characterId})}">
+
+            <select name="grade">
+
+                <option value=""
+                        th:selected="${selectedGrade == null}">
+                    전체 등급
+                </option>
+
+                <option value="GI"
+                        th:selected="${selectedGrade != null and selectedGrade.name() == 'GI'}">
+                    GI
+                </option>
+
+                <option value="GII"
+                        th:selected="${selectedGrade != null and selectedGrade.name() == 'GII'}">
+                    GII
+                </option>
+
+                <option value="GIII"
+                        th:selected="${selectedGrade != null and selectedGrade.name() == 'GIII'}">
+                    GIII
+                </option>
+
+            </select>
+
+            <button type="submit">필터 적용</button>
+
+        </form>
+
         <a th:href="@{/races}">
-            캐릭터 선택으로 돌아가기
+            다른 캐릭터 선택
         </a>
-    </p>
 
-    <p>
-        <a th:href="@{/dashboard}">
-            대시보드로 돌아가기
-        </a>
-    </p>
+    </div>
 
-    <!-- 레이스 등급 필터 -->
-    <form method="get"
-          th:action="@{/races/{id}(id=${characterId})}">
+    <div class="race-list">
 
-        <select name="grade">
+        <article th:each="race : ${races}"
+                 class="race-card"
+                 th:classappend="${records.get(race.victoryGroupKey) == true} ? ' completed' : ''">
 
-            <option value=""
-                    th:selected="${selectedGrade == null}">
-                전체 레이스
-            </option>
-
-            <option value="GI"
-                    th:selected="${selectedGrade != null and selectedGrade.name() == 'GI'}">
+            <div class="grade-badge"
+                 th:classappend="${race.grade.name()}"
+                 th:text="${race.grade}">
                 GI
-            </option>
+            </div>
 
-            <option value="GII"
-                    th:selected="${selectedGrade != null and selectedGrade.name() == 'GII'}">
-                GII
-            </option>
+            <div class="race-info">
 
-            <option value="GIII"
-                    th:selected="${selectedGrade != null and selectedGrade.name() == 'GIII'}">
-                GIII
-            </option>
+                <div class="race-name"
+                     th:text="${race.name}">
+                    레이스 이름
+                </div>
 
-        </select>
+                <div class="race-detail">
 
-        <button type="submit">
-            검색
-        </button>
+                    <span th:switch="${race.yearGroup}">
+                        <span th:case="1">주니어</span>
+                        <span th:case="2">클래식</span>
+                        <span th:case="3">시니어</span>
+                        <span th:case="*">연차 미정</span>
+                    </span>
 
-    </form>
+                    ·
 
-    <!-- 레이스 목록 -->
-    <table>
+                    <span th:text="${race.month} + '월'">1월</span>
 
-        <thead>
+                    <span th:if="${race.turn != null}"
+                          th:text="' · ' + ${race.turn} + '회차'">
+                    </span>
 
-        <tr>
-            <th>우승 여부</th>
-            <th>등급</th>
-            <th>레이스 이름</th>
-            <th>연차</th>
-            <th>개최 월</th>
-            <th>회차</th>
-            <th>거리</th>
-            <th>경기장</th>
-        </tr>
+                    ·
 
-        </thead>
+                    <span th:text="${race.distance} + 'm'">1600m</span>
 
-        <tbody>
+                    ·
 
-        <tr th:each="race : ${races}">
+                    <span th:text="${race.ground}">도쿄</span>
 
-            <!-- 우승 체크 -->
-            <td>
+                </div>
 
-                <form method="post"
-                      th:action="@{/races/{id}/victory(id=${characterId})}">
+                <div class="race-status"
+                     th:classappend="${records.get(race.victoryGroupKey) == true} ? ' done' : ' pending'">
 
-                    <input type="hidden"
-                           name="victoryGroupKey"
-                           th:value="${race.victoryGroupKey}">
+                    <span th:if="${records.get(race.victoryGroupKey) == true}">
+                        ✓ 달성
+                    </span>
 
-                    <input type="hidden"
-                           name="won"
-                           th:value="${records.get(race.victoryGroupKey) == true ? 'true' : 'false'}">
+                    <span th:unless="${records.get(race.victoryGroupKey) == true}">
+                        미달성
+                    </span>
 
-                    <input type="hidden"
-                           th:name="${_csrf.parameterName}"
-                           th:value="${_csrf.token}">
+                </div>
 
-                    <input type="checkbox"
-                           th:checked="${records.get(race.victoryGroupKey) == true}"
-                           onchange="this.form.querySelector('input[name=won]').value = this.checked; this.form.submit();">
+            </div>
 
-                </form>
+            <form method="post"
+                  th:action="@{/races/{id}/victory(id=${characterId})}">
 
-            </td>
+                <input type="hidden"
+                       name="victoryGroupKey"
+                       th:value="${race.victoryGroupKey}">
 
-            <!-- 레이스 등급 -->
-            <td th:text="${race.grade}">
-                GI
-            </td>
+                <input type="hidden"
+                       name="won"
+                       th:value="${records.get(race.victoryGroupKey) == true ? 'true' : 'false'}">
 
-            <!-- 레이스 이름 -->
-            <td th:text="${race.name}">
-                레이스 이름
-            </td>
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
 
-            <!-- 연차 -->
-            <td th:switch="${race.yearGroup}">
+                <input type="checkbox"
+                       style="width:22px; height:22px;"
+                       th:checked="${records.get(race.victoryGroupKey) == true}"
+                       onchange="
+                           this.form.querySelector('input[name=won]').value =
+                           this.checked ? 'true' : 'false';
+                           this.form.submit();
+                       ">
 
-                <span th:case="1">
-                    주니어
-                </span>
+            </form>
 
-                <span th:case="2">
-                    클래식
-                </span>
+        </article>
 
-                <span th:case="3">
-                    시니어
-                </span>
+    </div>
 
-                <span th:case="*">
-                    -
-                </span>
-
-            </td>
-
-            <!-- 개최 월 -->
-            <td th:text="${race.month != null ? race.month + '월' : '-'}">
-                1월
-            </td>
-
-            <!-- 회차 -->
-            <td th:text="${race.turn != null ? race.turn + '회차' : '-'}">
-                1회차
-            </td>
-
-            <!-- 거리 -->
-            <td th:text="${race.distance != null ? race.distance + 'm' : '-'}">
-                1600m
-            </td>
-
-            <!-- 경기장 -->
-            <td th:text="${race.ground}">
-                도쿄
-            </td>
-
-        </tr>
-
-        <tr th:if="${#lists.isEmpty(races)}">
-
-            <td colspan="8">
-                등록된 레이스가 없습니다.
-            </td>
-
-        </tr>
-
-        </tbody>
-
-    </table>
+    <div th:if="${#lists.isEmpty(races)}" class="empty-state">
+        검색 결과가 없습니다.
+    </div>
 
 </main>
+
+<nav class="mobile-nav">
+    <a th:href="@{/dashboard}"><span>⌂</span><span>홈</span></a>
+    <a th:href="@{/stats}"><span>◈</span><span>스탯</span></a>
+    <a class="active" th:href="@{/races}"><span>🏆</span><span>레이스</span></a>
+    <a th:href="@{/progress}"><span>▤</span><span>진행률</span></a>
+    <a th:href="@{/mypage}"><span>●</span><span>마이페이지</span></a>
+</nav>
 
 </body>
 </html>

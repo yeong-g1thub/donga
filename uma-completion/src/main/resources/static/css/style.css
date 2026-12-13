@@ -1,149 +1,873 @@
+:root {
+    --uma-green: #82C91E;
+    --uma-green-dark: #609B12;
+    --uma-green-light: #F0F8E7;
+
+    --g1: #4A90E2;
+    --g2: #FF8E9E;
+    --g3: #8DE1A6;
+
+    --bg: #E2E8F0;
+    --surface: #FFFFFF;
+    --surface-soft: #F7F9FA;
+
+    --text: #30343B;
+    --muted: #87909B;
+    --border: #E5E9EF;
+
+    --done-bg: #ECEFF1;
+    --undone-bg: #FFF9C4;
+
+    --danger: #FF5252;
+    --success: #2E9D65;
+
+    --shadow: 0 4px 18px rgba(35, 50, 35, 0.06);
+
+    --radius: 16px;
+}
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-    background: #f3f5f8;
-    color: #333;
+    min-height: 100vh;
+
+    font-family:
+        "Pretendard",
+        "Noto Sans KR",
+        Arial,
+        sans-serif;
+
+    background: var(--bg);
+    color: var(--text);
+
+    line-height: 1.6;
+}
+
+a {
+    color: var(--uma-green-dark);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--uma-green);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* =========================================
+   전체 페이지 구조
+========================================= */
+
+.app-layout {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
 }
 
 .header {
+    width: 100%;
+    min-height: 68px;
+
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 15px 5%;
-    background: #253b55;
+    justify-content: space-between;
+
+    gap: 20px;
+    padding: 12px 5%;
+
+    background: var(--uma-green);
     color: white;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .header h2 {
+    margin: 0;
     font-size: 20px;
+    font-weight: 800;
 }
+
+.header form {
+    margin: 0;
+}
+
+.header button {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.header button:hover {
+    background: white;
+    color: var(--uma-green-dark);
+}
+
+.dashboard {
+    width: min(1100px, 92%);
+    margin: 35px auto 60px;
+}
+
+.dashboard h1 {
+    margin-bottom: 8px;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 800;
+}
+
+.dashboard > p {
+    color: var(--muted);
+}
+
+
+/* =========================================
+   공통 네비
+========================================= */
 
 .tab-menu {
     display: flex;
     justify-content: center;
-    gap: 10px;
-    padding: 15px;
+    align-items: center;
+
+    gap: 8px;
+    padding: 12px 5%;
+
     background: white;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--border);
 }
 
 .tab-menu a {
-    text-decoration: none;
-    color: #333;
-    padding: 10px 15px;
-    border-radius: 6px;
-}
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-.tab-menu a:hover {
-    background: #dce8f5;
-}
+    padding: 10px 20px;
 
-.dashboard {
-    width: 90%;
-    max-width: 1100px;
-    margin: 30px auto;
-}
-
-.panel {
-    background: white;
-    padding: 20px;
-    margin: 15px 0;
-    border-radius: 10px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-}
-
-.auth-container {
-    width: 90%;
-    max-width: 400px;
-    margin: 100px auto;
-    padding: 30px;
-    background: white;
     border-radius: 12px;
-    text-align: center;
+
+    color: #606A75;
+    font-weight: 700;
+
+    transition: 0.2s;
 }
 
-input, select {
-    width: 100%;
-    padding: 12px;
-    margin: 8px 0;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+.tab-menu a:hover,
+.tab-menu a.active {
+    color: var(--uma-green-dark);
+    background: var(--uma-green-light);
 }
+
+.mobile-nav {
+    display: none;
+}
+
+
+/* =========================================
+   카드
+========================================= */
+
+.panel,
+.profile-section {
+    background: var(--surface);
+
+    padding: 24px;
+    margin: 18px 0;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.panel h2,
+.profile-section h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.panel h3 {
+    margin-top: 0;
+}
+
+.panel p {
+    color: var(--muted);
+}
+
+.character-card {
+    margin: 15px 0;
+    padding: 20px;
+
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.character-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.character-links a {
+    padding: 9px 13px;
+    border-radius: 9px;
+    background: var(--uma-green-light);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   버튼
+========================================= */
 
 button {
-    padding: 10px 18px;
+    padding: 11px 18px;
+
     border: none;
-    border-radius: 5px;
-    background: #315d86;
+    border-radius: 10px;
+
+    background: var(--uma-green);
     color: white;
-    cursor: pointer;
+
+    font-weight: 700;
+
+    transition: 0.2s;
 }
 
 button:hover {
-    background: #244663;
+    background: var(--uma-green-dark);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-secondary {
+    background: #E9EEF2;
+    color: #56616D;
+}
+
+.button-danger {
+    background: var(--danger);
+    color: white;
+}
+
+
+/* =========================================
+   입력창 및 선택창
+========================================= */
+
+input,
+select,
+textarea {
+    width: 100%;
+
+    padding: 12px 14px;
+    margin: 7px 0;
+
+    border: 1px solid #DDE3E9;
+    border-radius: 10px;
+
+    background: white;
+    color: var(--text);
+
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--uma-green);
+    box-shadow: 0 0 0 3px rgba(130, 201, 30, 0.13);
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   로그인 및 회원가입
+========================================= */
+
+.auth-container {
+    width: min(420px, 92%);
+
+    margin: 8vh auto;
+    padding: 35px;
+
+    background: white;
+    border-radius: 22px;
+
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.auth-container h1 {
+    margin-bottom: 8px;
+    font-size: 28px;
+}
+
+.auth-container > p {
+    color: var(--muted);
+}
+
+.auth-container form {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.auth-container form button {
+    width: 100%;
+    margin-top: 18px;
+}
+
+.auth-container > a {
+    display: inline-block;
+    margin-top: 20px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   레이스 목록
+========================================= */
+
+.race-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.race-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    box-shadow: var(--shadow);
+}
+
+.race-card.completed {
+    background: var(--done-bg);
+    opacity: 0.72;
+}
+
+.grade-badge {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.grade-badge.GI {
+    background: var(--g1);
+}
+
+.grade-badge.GII {
+    background: var(--g2);
+}
+
+.grade-badge.GIII {
+    background: var(--g3);
+    color: #24643B;
+}
+
+.race-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.race-name {
+    font-weight: 800;
+    word-break: keep-all;
+}
+
+.race-detail {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.race-status {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.race-status.done {
+    color: var(--success);
+}
+
+.race-status.pending {
+    color: #B68B00;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.filter-bar select {
+    width: auto;
+    min-width: 140px;
+}
+
+
+/* =========================================
+   적성 관리
+========================================= */
+
+.aptitude-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+
+    margin: 25px 0;
+}
+
+.aptitude-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 20px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
+}
+
+.aptitude-label {
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.current-rank {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.aptitude-select {
+    width: 105px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.save-area {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.save-button {
+    min-width: 240px;
+    padding: 15px 30px;
+    font-size: 16px;
+}
+
+
+/* =========================================
+   진행률
+========================================= */
+
+.progress-card {
+    margin: 20px 0;
+    padding: 25px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.progress-number {
+    color: var(--uma-green-dark);
+    font-size: clamp(36px, 7vw, 55px);
+    font-weight: 900;
+}
+
+.progress-background {
+    width: 100%;
+    height: 18px;
+
+    overflow: hidden;
+
+    background: #E9EEF0;
+    border-radius: 30px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--uma-green);
+    border-radius: 30px;
+    transition: width 0.5s;
+}
+
+.progress-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.progress-stat {
+    padding: 18px 10px;
+    text-align: center;
+    background: var(--surface-soft);
+    border-radius: 12px;
+}
+
+.progress-stat strong {
+    display: block;
+    font-size: 25px;
+}
+
+
+/* =========================================
+   테이블
+========================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border);
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
     background: white;
-    margin-top: 20px;
 }
 
-th, td {
+th,
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    white-space: nowrap;
+}
+
+th {
+    background: #F2F7EA;
+    color: #587E28;
+    font-size: 13px;
+}
+
+td {
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #FAFCF7;
+}
+
+
+/* =========================================
+   프로필 및 마이페이지
+========================================= */
+
+.profile-section {
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.profile-preview {
+    width: min(280px, 100%);
+    aspect-ratio: 1 / 1;
+
+    margin: 15px auto;
+    overflow: hidden;
+
+    background: #EDF0F2;
+    border-radius: 18px;
+}
+
+.profile-preview img {
+    display: block;
+    max-width: 100%;
+}
+
+.profile-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.profile-section label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 700;
+}
+
+.profile-section input[type="text"],
+.profile-section input[type="file"],
+.profile-section textarea {
+    width: 100%;
+    margin-top: 8px;
     padding: 12px;
-    border-bottom: 1px solid #ddd;
+}
+
+.profile-section button {
+    padding: 11px 16px;
+}
+
+.profile-message {
+    color: var(--success);
     text-align: center;
 }
 
-.progress-background {
-    width: 100%;
-    height: 20px;
-    background: #ddd;
-    border-radius: 20px;
-    overflow: hidden;
+.profile-help {
+    color: var(--muted);
+    font-size: 13px;
 }
 
-.progress-bar {
-    height: 100%;
-    background: #36a875;
-    transition: width 0.3s;
-}
+
+/* =========================================
+   상메
+========================================= */
 
 .error {
-    color: #d33;
+    color: #D33;
+    font-weight: 700;
 }
 
 .success {
-    color: #198754;
+    color: var(--success);
+    font-weight: 700;
 }
 
-@media (max-width: 600px) {
+.empty-state {
+    padding: 35px 20px;
+    text-align: center;
 
-    .tab-menu {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
+    background: white;
+    border: 1px dashed #C8D3C0;
+    border-radius: 15px;
+
+    color: var(--muted);
+}
+
+
+/* =========================================
+   하단 메뉴 - 모바일
+========================================= */
+
+.mobile-nav {
+    display: none;
+}
+
+
+/* =========================================
+   태블릿 반응형
+========================================= */
+
+@media (max-width: 900px) {
+
+    .dashboard {
+        width: 94%;
+    }
+
+    .race-list {
+        grid-template-columns: 1fr;
+    }
+
+    .aptitude-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================
+   모바일 반응형
+========================================= */
+
+@media (max-width: 650px) {
+
+    body {
+        padding-bottom: 76px;
+    }
+
+    .header {
+        min-height: 58px;
+        padding: 10px 16px;
+    }
+
+    .header h2 {
+        font-size: 17px;
     }
 
     .dashboard {
-        width: 95%;
+        width: 92%;
+        margin: 25px auto 35px;
     }
 
-    table {
-        font-size: 12px;
+    .dashboard h1 {
+        font-size: 25px;
     }
 
-    th, td {
-        padding: 7px 4px;
+    .tab-menu {
+        display: none;
+    }
+
+    .mobile-nav {
+        position: fixed;
+        z-index: 1000;
+
+        bottom: 0;
+        left: 0;
+
+        width: 100%;
+        height: 68px;
+
+        display: flex;
+        align-items: stretch;
+        justify-content: space-around;
+
+        background: white;
+        border-top: 1px solid var(--border);
+
+        box-shadow: 0 -3px 12px rgba(0,0,0,0.06);
+    }
+
+    .mobile-nav a {
+        flex: 1;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        color: #8A9299;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .mobile-nav a.active {
+        color: var(--uma-green-dark);
+        background: var(--uma-green-light);
+    }
+
+    .panel,
+    .profile-section {
+        padding: 18px;
+        margin: 14px 0;
+    }
+
+    .aptitude-card {
+        padding: 15px;
+    }
+
+    .aptitude-select {
+        width: 85px;
+    }
+
+    .progress-stats {
+        gap: 7px;
+    }
+
+    .progress-stat {
+        padding: 13px 5px;
+    }
+
+    .progress-stat strong {
+        font-size: 20px;
     }
 
     .auth-container {
-        margin: 50px auto;
+        margin: 7vh auto;
+        padding: 25px;
     }
+
+    .save-button {
+        width: 100%;
+    }
+
+    .table-wrapper table {
+        min-width: 650px;
+    }
+
+}
+
+
+/* =========================================
+   작은 모바일
+========================================= */
+
+@media (max-width: 380px) {
+
+    .header h2 {
+        font-size: 15px;
+    }
+
+    .aptitude-card {
+        gap: 8px;
+    }
+
+    .aptitude-label {
+        font-size: 14px;
+    }
+
+    .aptitude-select {
+        width: 75px;
+    }
+
+    .mobile-nav a {
+        font-size: 10px;
+    }
+
 }

@@ -102,6 +102,31 @@
 </head>
 
 <body>
+	<header class="header">
+
+	    <h2>Umamusume Achievement</h2>
+
+	    <form th:action="@{/logout}" method="post">
+
+	        <input type="hidden"
+	               th:name="${_csrf.parameterName}"
+	               th:value="${_csrf.token}">
+
+	        <button type="submit">로그아웃</button>
+
+	    </form>
+
+	</header>
+
+	<nav class="tab-menu">
+
+	    <a th:href="@{/dashboard}">대시보드</a>
+	    <a th:href="@{/stats}">현재 스탯</a>
+	    <a th:href="@{/races}">레이스 목록</a>
+	    <a th:href="@{/progress}">진행률</a>
+	    <a class="active" th:href="@{/mypage}">마이페이지</a>
+
+	</nav>
 
     <main class="dashboard">
 
@@ -115,7 +140,7 @@
 
 
         <!-- ================================= -->
-        <!-- 1. 프로필 관리 영역 -->
+        <!-- 프로필 관리 -->
         <!-- ================================= -->
 
         <section class="profile-section">
@@ -148,7 +173,7 @@
                 >
 
 
-                <!-- 이름 입력 -->
+                <!-- 이름 -->
 
                 <label for="profileName">
                     이름
@@ -165,7 +190,7 @@
                 >
 
 
-                <!-- 프로필 사진 -->
+                <!-- 프사 -->
 
                 <label for="profileImage">
                     프로필 사진
@@ -197,7 +222,7 @@
                 </p>
 
 
-                <!-- 사진 편집 버튼 -->
+                <!-- 사진 편집 -->
 
                 <div class="profile-buttons">
 
@@ -218,7 +243,7 @@
                 </div>
 
 
-                <!-- 한 줄 소개 -->
+                <!-- 상메 -->
 
                 <label for="bio">
                     한 줄 소개
@@ -251,7 +276,7 @@
 
 
         <!-- ================================= -->
-        <!-- 2. 캐릭터 관리 영역 -->
+        <!-- 캐릭터 관리 영역 -->
         <!-- ================================= -->
 
         <section class="profile-section">
@@ -358,7 +383,7 @@
 
 
     <!-- ================================= -->
-    <!-- 3. 이미지 편집 JavaScript -->
+    <!-- 이미지 편집 -->
     <!-- ================================= -->
 
     <!-- Cropper.js 라이브러리 -->
@@ -368,7 +393,7 @@
 
     <script>
 
-        // HTML 요소 가져오기
+        // HTML 요소
 
         const fileInput = document.getElementById("profileImage");
 
@@ -421,9 +446,7 @@
         }
 
 
-        // =================================
-        // 1. 이미지 파일 선택
-        // =================================
+        // 이미지 파일 선택
 
         fileInput.addEventListener("change", function(event) {
 
@@ -492,7 +515,7 @@
 
 
         // =================================
-        // 2. 좌우 반전
+        // 좌우 반전
         // =================================
 
         flipButton.addEventListener("click", function() {
@@ -523,13 +546,12 @@
 
 
         // =================================
-        // 3. 프로필 저장
+        // 프로필 저장
         // =================================
 
         form.addEventListener("submit", function(event) {
 
-            // 새 사진을 선택하지 않았다면
-            // 이름과 소개만 일반 전송
+            // 새 사진을 선택X -> 이름과 소개만 일반 전송
 
             if (fileInput.files.length === 0 || cropper === null) {
 
@@ -603,7 +625,7 @@
 
 
         // =================================
-        // 4. 기존 프로필 사진 표시
+        // 기존 프로필 사진 표시
         // =================================
 
         if (preview.src && preview.style.display !== "none") {
@@ -625,6 +647,35 @@
         }
 
     </script>
+	
+	<nav class="mobile-nav">
+
+	    <a th:href="@{/dashboard}">
+	        <span>⌂</span>
+	        <span>홈</span>
+	    </a>
+
+	    <a th:href="@{/stats}">
+	        <span>◈</span>
+	        <span>스탯</span>
+	    </a>
+
+	    <a th:href="@{/races}">
+	        <span>🏆</span>
+	        <span>레이스</span>
+	    </a>
+
+	    <a th:href="@{/progress}">
+	        <span>▤</span>
+	        <span>진행률</span>
+	    </a>
+
+	    <a class="active" th:href="@{/mypage}">
+	        <span>●</span>
+	        <span>마이페이지</span>
+	    </a>
+
+	</nav>
 
 </body>
 

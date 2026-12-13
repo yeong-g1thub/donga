@@ -1,29 +1,40 @@
+
 <!DOCTYPE html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>회원가입</title>
+    <title>회원가입 - Umamusume Achievement</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
 
 <main class="auth-container">
 
     <h1>회원가입</h1>
 
+    <p>새로운 계정을 만들어 보세요.</p>
+
     <form th:action="@{/signup}"
           th:object="${signupRequest}"
           method="post">
 
-        <label>아이디</label>
+        <label for="username">아이디</label>
+
         <input type="text"
+               id="username"
                th:field="*{username}"
+               placeholder="아이디 입력"
                required>
 
-        <label>비밀번호</label>
+        <label for="password">비밀번호</label>
+
         <input type="password"
+               id="password"
                th:field="*{password}"
+               placeholder="비밀번호 입력"
                required>
 
         <input type="hidden"
@@ -31,20 +42,24 @@
                th:value="${_csrf.token}">
 
         <button type="submit">가입하기</button>
-		
-		<div th:if="${#fields.hasErrors('*')}">
-			<p th:each="err : ${#fields.errors('*')}"
-	  		 th:text="${err}"
-	 	  	class="error"></p>
-		</div>
+
+        <div th:if="${#fields.hasErrors('*')}">
+            <p th:each="err : ${#fields.errors('*')}"
+               th:text="${err}"
+               class="error">
+            </p>
+        </div>
+
     </form>
 
+    <p th:if="${error}"
+       th:text="${error}"
+       class="error">
+    </p>
 
-	
-    <p th:if="${error}" th:text="${error}" class="error"></p>
-
-
-    <a th:href="@{/login}">로그인 화면으로 돌아가기</a>
+    <a th:href="@{/login}">
+        로그인 화면으로 돌아가기
+    </a>
 
 </main>
 

@@ -1,59 +1,106 @@
+
 <!DOCTYPE html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>전관 진행률</title>
+    <title>전관 달성 진행률</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 
+<header class="header">
+    <h2>Umamusume Achievement</h2>
+    <form th:action="@{/logout}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button type="submit">로그아웃</button>
+    </form>
+</header>
+
+<nav class="tab-menu">
+    <a th:href="@{/dashboard}">대시보드</a>
+    <a th:href="@{/stats}">현재 스탯</a>
+    <a th:href="@{/races}">레이스 목록</a>
+    <a class="active" th:href="@{/progress}">진행률</a>
+    <a th:href="@{/mypage}">마이페이지</a>
+</nav>
+
 <main class="dashboard">
 
     <h1>전관 달성 진행률</h1>
 
-	<p>
-	    <a th:href="@{/dashboard}">
-	        대시보드로 돌아가기
-	    </a>
-	</p>
-	
-    <h2 th:text="${progress.percentage} + '%'"></h2>
+    <p>현재 캐릭터의 전체 레이스 우승 현황입니다.</p>
 
-    <div class="progress-background">
+    <section class="progress-card">
 
-        <div class="progress-bar"
-             th:style="'width:' + ${progress.percentage} + '%'">
+        <p>전체 레이스 달성률</p>
+
+        <div class="progress-number"
+             th:text="${progress.percentage} + '%'">
+            0%
         </div>
 
-    </div>
+        <div class="progress-background">
 
-    <section class="panel">
+            <div class="progress-bar"
+                 th:style="'width:' + ${progress.percentage} + '%'">
+            </div>
 
-        <p>
-            전체 레이스:
-            <strong th:text="${progress.total}"></strong>
-        </p>
+        </div>
 
-        <p>
-            우승 레이스:
-            <strong th:text="${progress.won}"></strong>
-        </p>
+        <div class="progress-stats">
 
-        <p>
-            미달성 레이스:
-            <strong th:text="${progress.remaining}"></strong>
-        </p>
+            <div class="progress-stat">
+                <span>전체 레이스</span>
+                <strong th:text="${progress.total}">0</strong>
+            </div>
+
+            <div class="progress-stat">
+                <span>우승 레이스</span>
+                <strong th:text="${progress.won}">0</strong>
+            </div>
+
+            <div class="progress-stat">
+                <span>남은 레이스</span>
+                <strong th:text="${progress.remaining}">0</strong>
+            </div>
+
+        </div>
 
     </section>
 
-    <p th:if="${progress.percentage == 100.0}">
-        전관 달성 완료!
+    <section class="panel"
+             th:if="${progress.percentage == 100.0}">
+
+        <h2>🏆 전관 달성 완료!</h2>
+
+        <p>모든 레이스의 우승 기록이 완료되었습니다.</p>
+
+    </section>
+
+    <p>
+        <a th:href="@{/races/{id}(id=${characterId})}">
+            레이스 기록 확인하기
+        </a>
+    </p>
+
+    <p>
+        <a th:href="@{/progress}">
+            다른 캐릭터 선택
+        </a>
     </p>
 
 </main>
+
+<nav class="mobile-nav">
+    <a th:href="@{/dashboard}"><span>⌂</span><span>홈</span></a>
+    <a th:href="@{/stats}"><span>◈</span><span>스탯</span></a>
+    <a th:href="@{/races}"><span>🏆</span><span>레이스</span></a>
+    <a class="active" th:href="@{/progress}"><span>▤</span><span>진행률</span></a>
+    <a th:href="@{/mypage}"><span>●</span><span>마이페이지</span></a>
+</nav>
 
 </body>
 </html>
