@@ -1,44 +1,127 @@
 
 <!DOCTYPE html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>전관 달성 관리</title>
+
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
 
 <header class="header">
+
     <h2>Umamusume Achievement</h2>
 
     <form th:action="@{/logout}" method="post">
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
         <button type="submit">로그아웃</button>
+
     </form>
+
 </header>
 
 <nav class="tab-menu">
-    <a th:href="@{/characters}">현재 스탯</a>
-    <a href="#race">레이스 목록</a>
-    <a href="#progress">진행률</a>
-    <a th:href="@{/characters}">마이페이지</a>
+
+    <a th:href="@{/stats}">
+        현재 스탯
+    </a>
+
+    <a th:href="@{/races}">
+        레이스 목록
+    </a>
+
+    <a th:href="@{/progress}">
+        진행률
+    </a>
+
+    <a th:href="@{/mypage}">
+        마이페이지
+    </a>
+
 </nav>
 
 <main class="dashboard">
 
     <h1>전관 달성 관리 시스템</h1>
 
-    <p>관리할 캐릭터를 등록하고 레이스 우승 기록을 관리하세요!</p>
+    <p>
+        관리할 캐릭터를 선택하고 레이스 우승 기록을 관리하세요!
+    </p>
 
     <section class="panel">
-        <h2>캐릭터 관리</h2>
-        <a th:href="@{/characters}">캐릭터 목록 및 관리</a>
+
+        <h2>현재 스탯</h2>
+
+        <p>
+            캐릭터의 잔디, 더트, 거리별 적성을 관리합니다.
+        </p>
+
+        <a th:href="@{/stats}">
+            적성 기록 관리
+        </a>
+
     </section>
 
     <section class="panel">
+
+        <h2>레이스 목록</h2>
+
+        <p>
+            캐릭터를 선택하여 레이스의 우승 여부를 기록합니다.
+        </p>
+
+        <a th:href="@{/races}">
+            레이스 기록 관리
+        </a>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>진행률</h2>
+
+        <p>
+            전체 레이스 중 우승한 레이스의 비율을 확인합니다.
+        </p>
+
+        <a th:href="@{/progress}">
+            진행률 확인
+        </a>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>캐릭터 관리</h2>
+
+        <p>
+            현재 등록된 캐릭터 목록을 확인합니다.
+        </p>
+
+        <a th:href="@{/characters}">
+            캐릭터 목록 확인
+        </a>
+
+    </section>
+
+    <section class="panel">
+
         <h2>사이트 안내</h2>
-        <p>GI, GII, GIII 레이스의 우승 여부를 기록하여
-           전관 달성 진행률을 확인할 수 있습니다.</p>
+
+        <p>
+            GI, GII, GIII 레이스의 우승 여부를 기록하여
+            전관 달성 진행률을 확인할 수 있습니다.
+        </p>
+
     </section>
 
 </main>

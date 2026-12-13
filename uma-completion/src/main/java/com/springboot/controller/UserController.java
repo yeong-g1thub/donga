@@ -34,7 +34,7 @@ public class UserController {
 
     @PostMapping("/signup")
     public String signup(
-            @Valid @ModelAttribute SignupRequest request,
+            @Valid @ModelAttribute("signupRequest") SignupRequest request,
             BindingResult bindingResult,
             Model model
     ) {

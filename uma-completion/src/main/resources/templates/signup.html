@@ -31,15 +31,18 @@
                th:value="${_csrf.token}">
 
         <button type="submit">가입하기</button>
+		
+		<div th:if="${#fields.hasErrors('*')}">
+			<p th:each="err : ${#fields.errors('*')}"
+	  		 th:text="${err}"
+	 	  	class="error"></p>
+		</div>
     </form>
 
+
+	
     <p th:if="${error}" th:text="${error}" class="error"></p>
 
-    <div th:if="${#fields.hasErrors('*')}">
-        <p th:each="err : ${#fields.errors('*')}"
-           th:text="${err}"
-           class="error"></p>
-    </div>
 
     <a th:href="@{/login}">로그인 화면으로 돌아가기</a>
 

@@ -1,11 +1,11 @@
+
 package com.springboot.controller;
 
 import com.springboot.entity.Race;
-import com.springboot.entity.User;
 import com.springboot.repository.UserRepository;
+import com.springboot.repository.RaceRecordRepository;
 import com.springboot.service.CharacterService;
 import com.springboot.service.RaceService;
-import com.springboot.repository.RaceRecordRepository;
 
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -18,7 +18,6 @@ import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/races")
-
 public class RaceController {
 
     private final RaceService raceService;
@@ -38,52 +37,87 @@ public class RaceController {
         this.recordRepository = recordRepository;
     }
 
+    // 로그인한 회원의 ID 조회
     private Long getUserId(UserDetails details) {
+
         return userRepository
                 .findByUsername(details.getUsername())
-                .orElseThrow()
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "회원을 찾을 수 없습니다."
+                        )
+                )
                 .getId();
     }
 
-    @GetMapping("/{characterId}")
-    public String list(
-            @PathVariable Long characterId,
-            @RequestParam(required = false) Race.Grade grade,
+    // 레이스 관리용 캐릭터 선택 화면
+    @GetMapping
+    public String selectCharacter(
             @AuthenticationPrincipal UserDetails details,
             Model model
     ) {
+
+        Long userId = getUserId(details);
+
+        model.addAttribute(
+                "characters",
+                characterService.findAll(userId)
+        );
+
+        return "race-index";
+    }
+
+    // 선택한 캐릭터의 레이스 목록
+    @GetMapping("/{characterId}")
+    public String list(
+            @PathVariable("characterId") Long characterId,
+            @RequestParam(value = "grade", required = false)
+            Race.Grade grade,
+            @AuthenticationPrincipal UserDetails details,
+            Model model
+    ) {
+
         Long userId = getUserId(details);
 
         // 캐릭터 소유권 확인
-        characterService.getOwnedCharacter(userId, characterId);
+        characterService.getOwnedCharacter(
+                userId,
+                characterId
+        );
 
+        // 등급에 따른 레이스 조회
         var races = grade == null
                 ? raceService.findAll()
                 : raceService.findByGrade(grade);
 
-        var records = recordRepository
-                .findAllByCharacterId(characterId)
-                .stream()
-                .collect(Collectors.toMap(
-                        r -> r.getVictoryGroupKey(),
-                        r -> r.isWon()
-                ));
+        // 해당 캐릭터의 우승 기록 조회
+        Map<String, Boolean> records =
+                recordRepository
+                        .findAllByCharacterId(characterId)
+                        .stream()
+                        .collect(Collectors.toMap(
+                                record -> record.getVictoryGroupKey(),
+                                record -> record.isWon()
+                        ));
 
         model.addAttribute("races", races);
         model.addAttribute("records", records);
         model.addAttribute("characterId", characterId);
         model.addAttribute("selectedGrade", grade);
 
-        return "pages/races";
+        return "races";
     }
 
+    // 레이스 우승 여부 저장
     @PostMapping("/{characterId}/victory")
     public String updateVictory(
-            @PathVariable Long characterId,
-            @RequestParam String victoryGroupKey,
-            @RequestParam boolean won,
+            @PathVariable("characterId") Long characterId,
+            @RequestParam("victoryGroupKey")
+            String victoryGroupKey,
+            @RequestParam("won") boolean won,
             @AuthenticationPrincipal UserDetails details
     ) {
+
         raceService.updateVictory(
                 getUserId(details),
                 characterId,
@@ -93,5 +127,4 @@ public class RaceController {
 
         return "redirect:/races/" + characterId;
     }
-	
 }

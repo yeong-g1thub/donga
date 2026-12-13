@@ -39,7 +39,7 @@ public class Aptitude {
     private Type type;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "rank_value", nullable = false)
     private Rank rank;
 
     protected Aptitude() {}

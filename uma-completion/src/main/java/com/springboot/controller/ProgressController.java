@@ -30,7 +30,7 @@ public class ProgressController {
 
     @GetMapping("/{characterId}")
     public String progress(
-            @PathVariable Long characterId,
+    		@PathVariable("characterId") Long characterId,
             @AuthenticationPrincipal UserDetails details,
             Model model
     ) {
@@ -45,8 +45,29 @@ public class ProgressController {
                 "progress",
                 progressService.calculate(characterId)
         );
+        
+        model.addAttribute("characterId", characterId);
 
-        return "pages/progress";
+        return "progress";
     }
 	
+    @GetMapping
+    public String selectCharacter(
+            @AuthenticationPrincipal UserDetails details,
+            Model model
+    ) {
+
+        Long userId = userRepository
+                .findByUsername(details.getUsername())
+                .orElseThrow()
+                .getId();
+
+        model.addAttribute(
+                "characters",
+                characterService.findAll(userId)
+        );
+
+        return "progress-index";
+    }
+    
 }

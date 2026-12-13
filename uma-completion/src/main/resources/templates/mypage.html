@@ -1,64 +1,631 @@
+
 <!DOCTYPE html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
     <title>마이페이지</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link
+        rel="stylesheet"
+        th:href="@{/css/style.css}"
+    >
+
+    <!-- Cropper.js CSS -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css"
+    >
+
+    <style>
+        .profile-section {
+            max-width: 700px;
+            margin: 25px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .profile-preview {
+            width: 280px;
+            height: 280px;
+            margin: 15px auto;
+            overflow: hidden;
+            background: #eeeeee;
+            border-radius: 10px;
+        }
+
+        .profile-preview img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .profile-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .profile-section label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .profile-section input[type="text"],
+        .profile-section input[type="file"],
+        .profile-section textarea {
+            box-sizing: border-box;
+            width: 100%;
+            margin-top: 8px;
+            padding: 10px;
+        }
+
+        .profile-section button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        .profile-message {
+            color: green;
+            text-align: center;
+        }
+
+        .character-card {
+            margin: 15px 0;
+            padding: 15px;
+            border: 1px solid #dddddd;
+            border-radius: 10px;
+        }
+
+        .character-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        .profile-help {
+            color: #666666;
+            font-size: 13px;
+        }
+    </style>
+
 </head>
 
 <body>
 
-<main class="dashboard">
+    <main class="dashboard">
 
-    <h1>캐릭터 관리</h1>
+        <h1>마이페이지</h1>
 
-    <form th:action="@{/characters}" method="post">
+        <p>
+            <a th:href="@{/dashboard}">
+                대시보드로 돌아가기
+            </a>
+        </p>
 
-        <input type="text"
-               name="name"
-               placeholder="캐릭터 이름"
-               maxlength="100"
-               required>
 
-        <input type="hidden"
-               th:name="${_csrf.parameterName}"
-               th:value="${_csrf.token}">
+        <!-- ================================= -->
+        <!-- 1. 프로필 관리 영역 -->
+        <!-- ================================= -->
 
-        <button type="submit">캐릭터 추가</button>
+        <section class="profile-section">
 
-    </form>
+            <h2>내 프로필</h2>
 
-    <h2>등록된 캐릭터</h2>
+            <p
+                th:if="${param.updated}"
+                class="profile-message"
+            >
+                프로필이 저장되었습니다.
+            </p>
 
-    <div th:each="character : ${characters}"
-         class="panel">
 
-        <h3 th:text="${character.name}"></h3>
+            <!-- 프로필 저장 form 시작 -->
 
-        <a th:href="@{/races/{id}(id=${character.id})}">
-            레이스 기록 관리
-        </a>
+            <form
+                id="profileForm"
+                th:action="@{/mypage}"
+                method="post"
+                enctype="multipart/form-data"
+            >
 
-        <a th:href="@{/progress/{id}(id=${character.id})}">
-            진행률 확인
-        </a>
+                <!-- Spring Security CSRF 토큰 -->
 
-        <form th:action="@{/characters/{id}/delete(id=${character.id})}"
-              method="post">
+                <input
+                    type="hidden"
+                    th:name="${_csrf.parameterName}"
+                    th:value="${_csrf.token}"
+                >
 
-            <input type="hidden"
-                   th:name="${_csrf.parameterName}"
-                   th:value="${_csrf.token}">
 
-            <button type="submit">삭제</button>
+                <!-- 이름 입력 -->
 
-        </form>
+                <label for="profileName">
+                    이름
+                </label>
 
-    </div>
+                <input
+                    type="text"
+                    id="profileName"
+                    name="profileName"
+                    maxlength="50"
+                    th:value="${user.profileName != null
+                        ? user.profileName : user.username}"
+                    required
+                >
 
-</main>
+
+                <!-- 프로필 사진 -->
+
+                <label for="profileImage">
+                    프로필 사진
+                </label>
+
+                <div class="profile-preview">
+
+                    <img
+                        id="profilePreview"
+                        th:src="${user.profileImage != null}
+                            ? @{/mypage/profile-image} : ''"
+                        th:style="${user.profileImage == null}
+                            ? 'display:none' : 'display:block'"
+                        alt="프로필 사진 미리보기"
+                    >
+
+                </div>
+
+                <input
+                    type="file"
+                    id="profileImage"
+                    name="profileImage"
+                    accept="image/jpeg,image/png,image/webp"
+                >
+
+                <p class="profile-help">
+                    JPG, PNG, WEBP 파일을 선택할 수 있습니다.
+                    최대 크기는 5MB입니다.
+                </p>
+
+
+                <!-- 사진 편집 버튼 -->
+
+                <div class="profile-buttons">
+
+                    <button
+                        type="button"
+                        id="flipButton"
+                    >
+                        좌우 반전
+                    </button>
+
+                    <a
+                        th:if="${user.profileImage != null}"
+                        th:href="@{/mypage/profile-image/download}"
+                    >
+                        현재 사진 다운로드
+                    </a>
+
+                </div>
+
+
+                <!-- 한 줄 소개 -->
+
+                <label for="bio">
+                    한 줄 소개
+                </label>
+
+                <textarea
+                    id="bio"
+                    name="bio"
+                    maxlength="200"
+                    rows="3"
+                    placeholder="나를 소개하는 한 줄을 입력하세요."
+                    th:text="${user.bio}"
+                ></textarea>
+
+
+                <!-- 프로필 저장 -->
+
+                <button
+                    type="submit"
+                    id="saveButton"
+                >
+                    프로필 저장
+                </button>
+
+            </form>
+
+            <!-- 프로필 저장 form 끝 -->
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- 2. 캐릭터 관리 영역 -->
+        <!-- ================================= -->
+
+        <section class="profile-section">
+
+            <h2>캐릭터 관리</h2>
+
+
+            <!-- 캐릭터 추가 form -->
+
+            <form
+                th:action="@{/characters}"
+                method="post"
+            >
+
+                <input
+                    type="hidden"
+                    th:name="${_csrf.parameterName}"
+                    th:value="${_csrf.token}"
+                >
+
+                <label for="characterName">
+                    캐릭터 이름
+                </label>
+
+                <input
+                    type="text"
+                    id="characterName"
+                    name="name"
+                    placeholder="캐릭터 이름"
+                    maxlength="100"
+                    required
+                >
+
+                <button type="submit">
+                    캐릭터 추가
+                </button>
+
+            </form>
+
+
+            <!-- 등록된 캐릭터 목록 -->
+
+            <h3>등록된 캐릭터</h3>
+
+            <div
+                th:each="character : ${characters}"
+                class="character-card"
+            >
+
+                <h3 th:text="${character.name}">
+                    캐릭터 이름
+                </h3>
+
+
+                <!-- 캐릭터별 기능 링크 -->
+
+                <div class="character-links">
+
+                    <a
+                        th:href="@{/races/{id}(id=${character.id})}"
+                    >
+                        레이스 기록 관리
+                    </a>
+
+                    <a
+                        th:href="@{/stats/{id}(id=${character.id})}"
+                    >
+                        현재 스탯 관리
+                    </a>
+
+                    <a
+                        th:href="@{/progress/{id}(id=${character.id})}"
+                    >
+                        진행률 확인
+                    </a>
+
+                </div>
+
+
+                <!-- 캐릭터 삭제 form -->
+
+                <form
+                    th:action="@{/characters/{id}/delete(id=${character.id})}"
+                    method="post"
+                >
+
+                    <input
+                        type="hidden"
+                        th:name="${_csrf.parameterName}"
+                        th:value="${_csrf.token}"
+                    >
+
+                    <button type="submit">
+                        캐릭터 삭제
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================================= -->
+    <!-- 3. 이미지 편집 JavaScript -->
+    <!-- ================================= -->
+
+    <!-- Cropper.js 라이브러리 -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+
+
+    <script>
+
+        // HTML 요소 가져오기
+
+        const fileInput = document.getElementById("profileImage");
+
+        const preview = document.getElementById("profilePreview");
+
+        const flipButton = document.getElementById("flipButton");
+
+        const form = document.getElementById("profileForm");
+
+
+        // 이미지 편집 상태 변수
+
+        let cropper = null;
+
+        let flipped = false;
+
+        let currentObjectUrl = null;
+
+
+        // Cropper.js 초기화 함수
+
+        function initializeCropper() {
+
+            if (cropper !== null) {
+
+                cropper.destroy();
+
+                cropper = null;
+
+            }
+
+            cropper = new Cropper(preview, {
+
+                aspectRatio: 1,
+
+                viewMode: 1,
+
+                dragMode: "move",
+
+                autoCropArea: 0.8,
+
+                responsive: true,
+
+                background: false
+
+            });
+
+            flipped = false;
+
+        }
+
+
+        // =================================
+        // 1. 이미지 파일 선택
+        // =================================
+
+        fileInput.addEventListener("change", function(event) {
+
+            const file = event.target.files[0];
+
+            if (!file) {
+
+                return;
+
+            }
+
+
+            // 이미지 파일 확인
+
+            if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+
+                alert("JPG, PNG, WEBP 파일만 선택해 주세요.");
+
+                fileInput.value = "";
+
+                return;
+
+            }
+
+
+            // 파일 크기 확인
+
+            if (file.size > 5 * 1024 * 1024) {
+
+                alert("사진은 5MB 이하만 업로드할 수 있습니다.");
+
+                fileInput.value = "";
+
+                return;
+
+            }
+
+
+            // 이전 미리보기 URL 해제
+
+            if (currentObjectUrl !== null) {
+
+                URL.revokeObjectURL(currentObjectUrl);
+
+            }
+
+
+            // 새 이미지 미리보기 주소 생성
+
+            currentObjectUrl = URL.createObjectURL(file);
+
+
+            // 이미지 표시
+
+            preview.onload = function() {
+
+                preview.style.display = "block";
+
+                initializeCropper();
+
+            };
+
+            preview.src = currentObjectUrl;
+
+        });
+
+
+        // =================================
+        // 2. 좌우 반전
+        // =================================
+
+        flipButton.addEventListener("click", function() {
+
+            if (cropper === null) {
+
+                alert("먼저 프로필 사진을 선택해 주세요.");
+
+                return;
+
+            }
+
+
+            flipped = !flipped;
+
+
+            if (flipped) {
+
+                cropper.scaleX(-1);
+
+            } else {
+
+                cropper.scaleX(1);
+
+            }
+
+        });
+
+
+        // =================================
+        // 3. 프로필 저장
+        // =================================
+
+        form.addEventListener("submit", function(event) {
+
+            // 새 사진을 선택하지 않았다면
+            // 이름과 소개만 일반 전송
+
+            if (fileInput.files.length === 0 || cropper === null) {
+
+                return;
+
+            }
+
+
+            // 브라우저 기본 전송 중지
+
+            event.preventDefault();
+
+
+            // 편집한 이미지 추출
+
+            const canvas = cropper.getCroppedCanvas({
+
+                width: 512,
+
+                height: 512,
+
+                imageSmoothingQuality: "high"
+
+            });
+
+
+            // JPEG 파일로 변환
+
+            canvas.toBlob(function(blob) {
+
+                if (blob === null) {
+
+                    alert("이미지 편집에 실패했습니다.");
+
+                    return;
+
+                }
+
+
+                // 편집된 이미지 파일 생성
+
+                const editedFile = new File(
+
+                    [blob],
+
+                    "profile.jpg",
+
+                    {
+                        type: "image/jpeg"
+                    }
+
+                );
+
+
+                // 기존 파일 입력값 교체
+
+                const dataTransfer = new DataTransfer();
+
+                dataTransfer.items.add(editedFile);
+
+                fileInput.files = dataTransfer.files;
+
+
+                // 수정된 프로필 전송
+
+                form.submit();
+
+            }, "image/jpeg", 0.9);
+
+        });
+
+
+        // =================================
+        // 4. 기존 프로필 사진 표시
+        // =================================
+
+        if (preview.src && preview.style.display !== "none") {
+
+            if (preview.complete && preview.naturalWidth > 0) {
+
+                initializeCropper();
+
+            } else {
+
+                preview.onload = function() {
+
+                    initializeCropper();
+
+                };
+
+            }
+
+        }
+
+    </script>
 
 </body>
+
 </html>
