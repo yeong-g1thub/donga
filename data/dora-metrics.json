@@ -1,99 +1,111 @@
 {
-  "generated_at": "2026-12-07T06:57:27.599293+00:00",
+  "generated_at": "2026-12-14T13:04:01.814341+00:00",
   "period": {
-    "start": "2026-11-30T06:57:27.599293+00:00",
-    "end": "2026-12-07T06:57:27.599293+00:00"
+    "start": "2026-12-07T13:04:01.814341+00:00",
+    "end": "2026-12-14T13:04:01.814341+00:00"
   },
   "metrics": {
-    "lead_time_minutes": 0.44,
-    "deployment_frequency": 14,
+    "lead_time_minutes": 0.42,
+    "deployment_frequency": 16,
     "mttr_minutes": 0,
     "change_failure_rate": 0.0
   },
   "deployments": [
     {
-      "date": "2026-12-06",
-      "sha": "d25cbcd",
-      "status": "success",
-      "lead_time_minutes": 0.28
-    },
-    {
-      "date": "2026-12-06",
-      "sha": "cac9f1d",
-      "status": "success",
-      "lead_time_minutes": 0.3
-    },
-    {
-      "date": "2026-12-06",
-      "sha": "49f0925",
-      "status": "success",
-      "lead_time_minutes": 0.28
-    },
-    {
-      "date": "2026-12-06",
-      "sha": "05eb58f",
+      "date": "2026-12-13",
+      "sha": "82e059b",
       "status": "success",
       "lead_time_minutes": 0.33
     },
     {
-      "date": "2026-12-06",
-      "sha": "ab5414a",
+      "date": "2026-12-13",
+      "sha": "4c9f842",
+      "status": "success",
+      "lead_time_minutes": 0.32
+    },
+    {
+      "date": "2026-12-10",
+      "sha": "1c90e17",
+      "status": "success",
+      "lead_time_minutes": 0.83
+    },
+    {
+      "date": "2026-12-10",
+      "sha": "72237da",
+      "status": "success",
+      "lead_time_minutes": 0.58
+    },
+    {
+      "date": "2026-12-10",
+      "sha": "d349a60",
       "status": "success",
       "lead_time_minutes": 0.33
     },
     {
-      "date": "2026-12-06",
-      "sha": "679037a",
-      "status": "success",
-      "lead_time_minutes": 0.33
-    },
-    {
-      "date": "2026-12-06",
-      "sha": "4a0def9",
-      "status": "success",
-      "lead_time_minutes": 0.3
-    },
-    {
-      "date": "2026-12-06",
-      "sha": "d903d93",
-      "status": "success",
-      "lead_time_minutes": 0.33
-    },
-    {
-      "date": "2026-12-06",
-      "sha": "04275a4",
-      "status": "success",
-      "lead_time_minutes": 0.28
-    },
-    {
-      "date": "2026-12-04",
-      "sha": "d0dd53e",
-      "status": "success",
-      "lead_time_minutes": 0.3
-    },
-    {
-      "date": "2026-12-04",
-      "sha": "0779e94",
+      "date": "2026-12-09",
+      "sha": "7be5a0f",
       "status": "success",
       "lead_time_minutes": 0.35
     },
     {
-      "date": "2026-12-03",
-      "sha": "6da8ae5",
+      "date": "2026-12-08",
+      "sha": "244d0ae",
       "status": "success",
-      "lead_time_minutes": 0.37
+      "lead_time_minutes": 0.33
     },
     {
-      "date": "2026-12-03",
-      "sha": "fa9ab2f",
+      "date": "2026-12-08",
+      "sha": "d94b338",
       "status": "success",
-      "lead_time_minutes": 0.4
+      "lead_time_minutes": 0.52
     },
     {
-      "date": "2026-12-01",
-      "sha": "33e6295",
+      "date": "2026-12-08",
+      "sha": "2039d38",
       "status": "success",
-      "lead_time_minutes": 2.0
+      "lead_time_minutes": 0.3
+    },
+    {
+      "date": "2026-12-08",
+      "sha": "8b87458",
+      "status": "success",
+      "lead_time_minutes": 0.33
+    },
+    {
+      "date": "2026-12-08",
+      "sha": "ee18b12",
+      "status": "success",
+      "lead_time_minutes": 0.45
+    },
+    {
+      "date": "2026-12-08",
+      "sha": "444ab15",
+      "status": "success",
+      "lead_time_minutes": 0.35
+    },
+    {
+      "date": "2026-12-08",
+      "sha": "18024f7",
+      "status": "success",
+      "lead_time_minutes": 0.27
+    },
+    {
+      "date": "2026-12-08",
+      "sha": "061a33d",
+      "status": "success",
+      "lead_time_minutes": 0.38
+    },
+    {
+      "date": "2026-12-08",
+      "sha": "193523c",
+      "status": "success",
+      "lead_time_minutes": 0.28
+    },
+    {
+      "date": "2026-12-08",
+      "sha": "792ecd4",
+      "status": "success",
+      "lead_time_minutes": 0.78
     }
   ],
   "failed_deployments": []
