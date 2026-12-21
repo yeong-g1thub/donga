@@ -1,13 +1,13 @@
 # DORA Weekly Report
 
-Generated: 2026-12-14T13:04:01.814341+00:00
+Generated: 2026-12-21T04:39:01.069251+00:00
 
 ## Metrics
 
 | Metric | Result |
 |---|---:|
-| Lead Time | 0.4 min |
-| Deployment Frequency | 16 / week |
+| Lead Time | 0.0 min |
+| Deployment Frequency | 0 / week |
 | MTTR | 0.0 min |
 | Change Failure Rate | 0.0% |
 
